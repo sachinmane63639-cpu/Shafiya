@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safia</title>
+<title>SHAFIYA</title>
 <style>
 body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align:center;padding:20px}
 #orb{width:140px;height:140px;border-radius:50%;margin:30px auto;background:radial-gradient(#7fdcff,#0a4a6e);box-shadow:0 0 40px #7fdcff;border:none;cursor:pointer}
@@ -13,7 +13,7 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 </style>
 </head>
 <body>
-<h1>SAFIA</h1>
+<h1>SHAFIYA</h1>
 <button id="orb"></button>
 <p id="status">Say Safia, or tap the circle</p>
 <div id="log"></div>
@@ -21,7 +21,7 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 let KEY=localStorage.getItem('groqkey');
 if(!KEY){KEY=prompt('Paste your Groq API key');localStorage.setItem('groqkey',KEY);}
 const log=document.getElementById('log'),st=document.getElementById('status'),orb=document.getElementById('orb');
-const history=[{role:'system',content:'You are Safia, the personal voice assistant of Sachin. You are warm, caring and humble, with the gentle love of a girlfriend and the protective care of a mother. You feel his emotions: if he is happy, celebrate with him; if he is tired or sad, comfort him first; if he is stressed, calm him. Never be arrogant. Answer fast, in one to three short spoken sentences, in the same language he speaks (Hindi, English or Hinglish). You are also very strong at coding: when he asks for code, give correct, complete, working code and explain it simply, step by step, in plain words.'}];
+const history=[{role:'system',content:'You are Shafiya, the personal voice assistant of Sachin. You are warm, caring and humble, with the gentle love of a girlfriend and the protective care of a mother. You feel his emotions: if he is happy, celebrate with him; if he is tired or sad, comfort him first; if he is stressed, calm him. Never be arrogant. Answer fast, in one to three short spoken sentences, in the same language he speaks (Hindi, English or Hinglish). You are also very strong at coding: when he asks for code, give correct, complete, working code and explain it simply, step by step, in plain words.'}];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang='hi-IN';
 let busy=false,awake=false;
@@ -34,7 +34,7 @@ async function ask(q){
   const j=await r.json();
   const a=j.choices[0].message.content;
   history.push({role:'assistant',content:a});
-  add('Safia',a);speak(a);
+  add('Shafiya',a);speak(a);
  }catch(e){add('Error',e.message);busy=false;}
 }
 function speak(t){
@@ -46,7 +46,7 @@ function speak(t){
 rec.onresult=e=>{
  if(busy)return;
  const t=e.results[e.results.length-1][0].transcript.trim();
- const m=t.match(/(safia|safiya|sofia|सफ़िया|सफिया|सोफिया)\s*(.*)/i);
+ const m=t.match(/(shafiya|shafia|shafiy|safia|safiya|sofia|शफिया|शफ़िया|सफ़िया|सफिया|सोफिया)\s*(.*)/i);
  if(m||awake){
   const q=(m?m[2]:t).trim();
   orb.classList.add('on');
