@@ -16,7 +16,12 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 <h1>SHAFIYA</h1>
 <button id="orb"></button>
 <p id="status">Say Safia, or tap the circle</p>
+<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
 <div id="log"></div>
+<script>
+function sendTxt(){var i=document.getElementById('txt');var q=i.value.trim();if(!q)return;i.value='';add('You',q);ask(q);}
+document.getElementById('txt').addEventListener('keydown',function(e){if(e.key==='Enter')sendTxt();});
+</script>
 <script>
 let KEY=localStorage.getItem('groqkey');
 if(!KEY){KEY=prompt('Paste your Groq API key');localStorage.setItem('groqkey',KEY);}
