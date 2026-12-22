@@ -13,6 +13,7 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 </style>
 </head>
 <body>
+<video id="bgv" src="bg.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
 <h1>SHAFIYA</h1>
 <button id="orb"></button>
 <p id="status">Say Safia, or tap the circle</p>
@@ -46,8 +47,8 @@ async function ask(q){
 function speak(t){
  const u=new SpeechSynthesisUtterance(t);
  u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-US';
- u.onend=()=>{busy=false;awake=false;orb.classList.remove('on');st.textContent='Say Safia, or tap the circle';};
- speechSynthesis.speak(u);
+ u.onend=()=>{document.getElementById('bgv').pause();busy=false;awake=false;orb.classList.remove('on');st.textContent='Say Safia, or tap the circle';};
+ u.onstart=()=>{var v=document.getElementById('bgv');v.play().catch(function(){});};speechSynthesis.speak(u);
 }
 rec.onresult=e=>{
  if(busy)return;
