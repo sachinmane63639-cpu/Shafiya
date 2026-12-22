@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-4">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHAFIYA</title>
 <style>
@@ -9,15 +9,15 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 #orb{width:140px;height:140px;border-radius:50%;margin:30px auto;background:radial-gradient(#7fdcff,#0a4a6e);box-shadow:0 0 40px #7fdcff;border:none;cursor:pointer}
 #orb.on{animation:p 1s infinite}
 @keyframes p{50%{box-shadow:0 0 80px #7fdcff}}
-#log{text-align:left;max-width:900px;margin:auto;font-size:18px;line-height:1.5}
+#log{text-align:left;max-width:600px;margin:auto;font-size:18px;line-height:1.5}
 </style>
 </head>
 <body>
-<video id="bgv" src="9061D549-9168-4F3D-80DC-463548B78AA1.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
+<video id="bgv" src="" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
 <h1>SHAFIYA</h1>
 <button id="orb"></button>
-<p id="status">Say shafiya,chand,jaan or tap the circle</p>
-<div style="margin:20px"><input id="txt" placeholder="Type here..." style="width:75%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
+<p id="status">Say Safia, or tap the circle</p>
+<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
 <div id="log"></div>
 <script>
 function sendTxt(){var i=document.getElementById('txt');var q=i.value.trim();if(!q)return;i.value='';add('You',q);ask(q);}
@@ -36,7 +36,7 @@ async function ask(q){
  busy=true;st.textContent='Thinking...';
  history.push({role:'user',content:q});
  try{
-  const r=await fetch('https://api.groq.com/openai/v4/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:history})});
+  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:history})});
   const j=await r.json();
   if(!j.choices){history.pop();add('Error',(j.error&&j.error.message)||'Unknown error');if(j.error&&/key|auth/i.test(j.error.message||'')){localStorage.removeItem('groqkey');add('Info','Wrong key. Refresh the page and paste the key again.');}busy=false;st.textContent='Say Shafiya, or tap the circle';return;}
   const a=j.choices[0].message.content;
@@ -55,7 +55,7 @@ rec.onresult=e=>{
  const t=e.results[e.results.length-1][0].transcript.trim();
  const m=t.match(/(shafiya|shafia|shafiy|safia|safiya|sofia|शफिया|शफ़िया|सफ़िया|सफिया|सोफिया)\s*(.*)/i);
  if(m||awake){
-  const q=(m?m[3]:t).trim();
+  const q=(m?m[2]:t).trim();
   orb.classList.add('on');
   if(q){add('You',q);ask(q);}
   else{awake=true;st.textContent='Listening...';}
