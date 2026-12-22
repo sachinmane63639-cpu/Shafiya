@@ -7,7 +7,7 @@
 <style>
 body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align:center;padding:20px}
 #orb{width:140px;height:140px;border-radius:50%;margin:30px auto;background:radial-gradient(#7fdcff,#0a4a6e);box-shadow:0 0 40px #7fdcff;border:none;cursor:pointer}
-#orb.on{animation:p 1s infinite}
+#orb.on{animation:p 2s infinite}
 @keyframes p{50%{box-shadow:0 0 80px #7fdcff}}
 #log{text-align:left;max-width:600px;margin:auto;font-size:18px;line-height:1.5}
 </style>
@@ -16,8 +16,8 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 <video id="bgv" src="9061D549-9168-4F3D-80DC-463548B78AA1.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
 <h1>SHAFIYA</h1>
 <button id="orb"></button>
-<p id="status">Say Safia, or tap the circle</p>
-<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
+<p id="status">Say Safia,jaan,chand, or tap the circle</p>
+<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:75%;padding:30px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
 <div id="log"></div>
 <script>
 function sendTxt(){var i=document.getElementById('txt');var q=i.value.trim();if(!q)return;i.value='';add('You',q);ask(q);}
