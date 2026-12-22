@@ -35,7 +35,7 @@ async function ask(q){
  busy=true;st.textContent='Thinking...';
  history.push({role:'user',content:q});
  try{
-  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:history})});
+  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:history})});
   const j=await r.json();
   if(!j.choices){history.pop();add('Error',(j.error&&j.error.message)||'Unknown error');if(j.error&&/key|auth/i.test(j.error.message||'')){localStorage.removeItem('groqkey');add('Info','Wrong key. Refresh the page and paste the key again.');}busy=false;st.textContent='Say Shafiya, or tap the circle';return;}
   const a=j.choices[0].message.content;
