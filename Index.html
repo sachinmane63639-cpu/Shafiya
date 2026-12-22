@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safia</title>
+<style>
+body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align:center;padding:20px}
+#orb{width:140px;height:140px;border-radius:50%;margin:30px auto;background:radial-gradient(#7fdcff,#0a4a6e);box-shadow:0 0 40px #7fdcff;border:none;cursor:pointer}
+#orb.on{animation:p 1s infinite}
+@keyframes p{50%{box-shadow:0 0 80px #7fdcff}}
+#log{text-align:left;max-width:600px;margin:auto;font-size:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>SAFIA</h1>
+<button id="orb"></button>
+<p id="status">Say Safia, or tap the circle</p>
+<div id="log"></div>
+<script>
+let KEY=localStorage.getItem('groqkey');
+if(!KEY){KEY=prompt('Paste your Groq API key');localStorage.setItem('groqkey',KEY);}
+const log=document.getElementById('log'),st=document.getElementById('status'),orb=document.getElementById('orb');
+const history=[{role:'system',content:'You are Safia, the personal voice assistant of Sachin. You are warm, caring and humble, with the gentle love of a girlfriend and the protective care of a mother. You feel his emotions: if he is happy, celebrate with him; if he is tired or sad, comfort him first; if he is stressed, calm him. Never be arrogant. Answer fast, in one to three short spoken sentences, in the same language he speaks (Hindi, English or Hinglish). You are also very strong at coding: when he asks for code, give correct, complete, working code and explain it simply, step by step, in plain words.'}];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang='hi-IN';
+let busy=false,awake=false;
+function add(who,t){log.innerHTML+='<p><b>'+who+':</b> '+t+'</p>';window.scrollTo(0,document.body.scrollHeight);}
+async function ask(q){
+ busy=true;st.textContent='Thinking...';
+ history.push({role:'user',content:q});
+ try{
+  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:history})});
+  const j=await r.json();
+  const a=j.choices[0].message.content;
+  history.push({role:'assistant',content:a});
+  add('Safia',a);speak(a);
+ }catch(e){add('Error',e.message);busy=false;}
+}
+function speak(t){
+ const u=new SpeechSynthesisUtterance(t);
+ u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-US';
+ u.onend=()=>{busy=false;awake=false;orb.classList.remove('on');st.textContent='Say Safia, or tap the circle';};
+ speechSynthesis.speak(u);
+}
+rec.onresult=e=>{
+ if(busy)return;
+ const t=e.results[e.results.length-1][0].transcript.trim();
+ const m=t.match(/(safia|safiya|sofia|सफ़िया|सफिया|सोफिया)\s*(.*)/i);
+ if(m||awake){
+  const q=(m?m[2]:t).trim();
+  orb.classList.add('on');
+  if(q){add('You',q);ask(q);}
+  else{awake=true;st.textContent='Listening...';}
+ }
+};
+rec.onend=()=>{try{rec.start();}catch(e){}};
+orb.onclick=()=>{
+ speechSynthesis.cancel();awake=true;orb.classList.add('on');st.textContent='Listening...';
+ try{rec.start();}catch(e){}
+};
+try{rec.start();}catch(e){}
+</script>
+</body>
+</html>
