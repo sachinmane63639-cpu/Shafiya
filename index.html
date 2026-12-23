@@ -13,8 +13,9 @@ body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align
 </style>
 </head>
 <body>
-<video id="bgv" src="9061D549-9168-4F3D-80DC-463548B78AA1.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
+<video id="bgv" src="bg.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
 <h1>SHAFIYA</h1>
+<select id="prov" style="padding:8px;font-size:16px"><option value="gemini">Gemini</option><option value="groq">Groq (fast)</option></select>
 <button id="orb"></button>
 <p id="status">Say Safia, or tap the circle</p>
 <div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
@@ -32,11 +33,12 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang='hi-IN';
 let busy=false,awake=false;
 function add(who,t){log.innerHTML+='<p><b>'+who+':</b> '+t+'</p>';window.scrollTo(0,document.body.scrollHeight);}
+function P(){var g=document.getElementById('prov').value;if(g==='gemini'){var k=localStorage.getItem('geminikey');if(!k){k=prompt('Paste your Gemini API key');localStorage.setItem('geminikey',k);}return{url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',key:k,model:'gemini-flash-latest'};}return{url:'https://api.groq.com/openai/v1/chat/completions',key:KEY,model:'openai/gpt-oss-20b'};}
 async function ask(q){
  busy=true;st.textContent='Thinking...';
  history.push({role:'user',content:q});
  try{
-  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:history})});
+  const r=await fetch(P().url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+P().key},body:JSON.stringify({model:P().model,messages:history})});
   const j=await r.json();
   if(!j.choices){history.pop();add('Error',(j.error&&j.error.message)||'Unknown error');if(j.error&&/key|auth/i.test(j.error.message||'')){localStorage.removeItem('groqkey');add('Info','Wrong key. Refresh the page and paste the key again.');}busy=false;st.textContent='Say Shafiya, or tap the circle';return;}
   const a=j.choices[0].message.content;
@@ -48,7 +50,7 @@ function speak(t){
  const u=new SpeechSynthesisUtterance(t);
  u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-US';
  u.onend=()=>{document.getElementById('bgv').pause();busy=false;awake=false;orb.classList.remove('on');st.textContent='Say Safia, or tap the circle';};
- u.onstart=()=>{var v=document.getElementById('bgv');v.play().catch(function(){});};speechSynthesis.speak(u);
+ u.rate=1.25;u.onstart=()=>{var v=document.getElementById('bgv');v.play().catch(function(){});};speechSynthesis.speak(u);
 }
 rec.onresult=e=>{
  if(busy)return;
