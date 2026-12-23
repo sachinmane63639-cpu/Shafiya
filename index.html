@@ -7,27 +7,27 @@
 <style>
 body{margin:0;background:#050b14;color:#7fdcff;font-family:sans-serif;text-align:center;padding:20px}
 #orb{width:140px;height:140px;border-radius:50%;margin:30px auto;background:radial-gradient(#7fdcff,#0a4a6e);box-shadow:0 0 40px #7fdcff;border:none;cursor:pointer}
-#orb.on{animation:p 2s infinite}
+#orb.on{animation:p 1s infinite}
 @keyframes p{50%{box-shadow:0 0 80px #7fdcff}}
 #log{text-align:left;max-width:600px;margin:auto;font-size:18px;line-height:1.5}
 </style>
 </head>
 <body>
-<video id="bgv" src="IMG_2989.jpeg" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
+<video id="bgv" src="bg.mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:-1"></video>
 <h1>SHAFIYA</h1>
 <button id="orb"></button>
-<p id="status">Say Safia,jaan,chand, or tap the circle</p>
-<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:20px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
+<p id="status">Say Safia, or tap the circle</p>
+<div style="margin:10px"><input id="txt" placeholder="Type here..." style="width:65%;padding:10px;font-size:16px"> <button onclick="sendTxt()" style="padding:10px">Send</button></div>
 <div id="log"></div>
 <script>
 function sendTxt(){var i=document.getElementById('txt');var q=i.value.trim();if(!q)return;i.value='';add('You',q);ask(q);}
 document.getElementById('txt').addEventListener('keydown',function(e){if(e.key==='Enter')sendTxt();});
 </script>
 <script>
-let KEY=localStorage.getItem('chatgptkey');
-if(!KEY){KEY=prompt('Paste your chatgpt API key');localStorage.setItem('chatgptkey',KEY);}
+let KEY=localStorage.getItem('openaikey');
+if(!KEY){KEY=prompt('Paste your OpenAI API key');localStorage.setItem('openaikey',KEY);}
 const log=document.getElementById('log'),st=document.getElementById('status'),orb=document.getElementById('orb');
-const history=[{role:'system',content:'You are Shafiya, the personal voice assistant of Sachin,mane. You are warm, love, caring and humble, with the gentle love of a girlfriend and the protective care of a mother. You feel his emotions: if he is happy, celebrate with him; if he is tired or sad, comfort him first; if he is stressed, calm him. Never be arrogant. Answer fast, in one to three short spoken sentences, in the same language he speaks (Hindi, English or Hinglish). You are also very strong at coding: when he asks for code, give correct, complete, working code and explain it simply, step by step, in plain words.'}];
+const history=[{role:'system',content:'You are Shafiya, the personal voice assistant of Sachin. You are warm, caring and humble, with the gentle love of a girlfriend and the protective care of a mother. You feel his emotions: if he is happy, celebrate with him; if he is tired or sad, comfort him first; if he is stressed, calm him. Never be arrogant. Answer fast, in one to three short spoken sentences, in the same language he speaks (Hindi, English or Hinglish). You are also very strong at coding: when he asks for code, give correct, complete, working code and explain it simply, step by step, in plain words.'}];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang='hi-IN';
 let busy=false,awake=false;
@@ -36,9 +36,9 @@ async function ask(q){
  busy=true;st.textContent='Thinking...';
  history.push({role:'user',content:q});
  try{
-  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'openai/gpt-oss-40b',messages:history})});
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'gpt-4o-mini',messages:history})});
   const j=await r.json();
-  if(!j.choices){history.pop();add('Error',(j.error&&j.error.message)||'Unknown error');if(j.error&&/key|auth/i.test(j.error.message||'')){localStorage.removeItem('groqkey');add('Info','Wrong key. Refresh the page and paste the key again.');}busy=false;st.textContent='Say Shafiya, or tap the circle';return;}
+  if(!j.choices){history.pop();add('Error',(j.error&&j.error.message)||'Unknown error');if(j.error&&/key|auth/i.test(j.error.message||'')){localStorage.removeItem('openaikey');add('Info','Wrong key. Refresh the page and paste the key again.');}busy=false;st.textContent='Say Shafiya, or tap the circle';return;}
   const a=j.choices[0].message.content;
   history.push({role:'assistant',content:a});
   add('Shafiya',a);speak(a);
